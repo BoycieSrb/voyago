@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
@@ -41,7 +41,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--color-bg);
             color: var(--color-text);
             line-height: 1.6;
@@ -49,7 +49,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -61,16 +61,12 @@
             text-align: center;
             border-radius: 0 0 12px 12px;
             box-shadow: var(--shadow);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         header h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
         }
 
         header p {
@@ -78,20 +74,32 @@
             opacity: 0.9;
         }
 
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 4px;
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
         }
 
-        @media (max-width: 768px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            header h1 {
-                font-size: 1.8em;
-            }
+        .progress-fill {
+            background: white;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .card {
@@ -100,15 +108,13 @@
             padding: 30px;
             box-shadow: var(--shadow);
             border: 1px solid var(--color-border);
+            margin-bottom: 20px;
         }
 
         .card h2 {
             font-size: 1.5em;
             margin-bottom: 20px;
             color: var(--color-primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .form-group {
@@ -139,110 +145,78 @@
             box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
         }
 
-        .input-group {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .input-group input {
-            flex: 1;
-        }
-
-        .btn-counter {
-            background: var(--color-primary);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: var(--radius);
-            cursor: pointer;
-            font-size: 1.2em;
-            transition: background 0.3s;
-        }
-
-        .btn-counter:hover {
-            background: var(--color-primary-hover);
-        }
-
-        .checkbox-group {
+        .radio-group {
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
-        .checkbox-group label {
-            display: flex;
-            align-items: center;
+        .radio-option {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-option input:checked + label {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .radio-option:has(input:checked) {
+            border-color: var(--color-primary);
+            background: rgba(33, 150, 243, 0.05);
+        }
+
+        .radio-option label {
             margin: 0;
             cursor: pointer;
-            gap: 8px;
+            font-size: 1.1em;
         }
 
-        .checkbox-group input[type="radio"] {
-            width: auto;
-            margin: 0;
+        .selected-info {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 4px solid var(--color-primary);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 20px 0;
         }
 
-        .multi-city-section {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 2px solid var(--color-border);
+        .selected-info strong {
+            color: var(--color-primary);
         }
 
-        .city-input {
+        .btn-group {
             display: flex;
             gap: 10px;
-            margin-bottom: 10px;
-            align-items: center;
+            margin-top: 20px;
         }
 
-        .city-input input {
+        .btn {
             flex: 1;
-        }
-
-        .btn-remove {
-            background: var(--color-danger);
-            color: white;
+            padding: 12px 20px;
             border: none;
-            padding: 10px 15px;
             border-radius: var(--radius);
+            font-size: 1em;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-remove:hover {
-            background: #d32f2f;
-        }
-
-        .btn-add-city {
-            background: var(--color-success);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: background 0.3s;
-            width: 100%;
-            margin-top: 10px;
-        }
-
-        .btn-add-city:hover {
-            background: #45a049;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
         }
 
         .btn-primary {
             background: var(--color-primary);
             color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: var(--radius);
-            font-size: 1.1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-            width: 100%;
-            margin-top: 20px;
         }
 
         .btn-primary:hover {
@@ -250,67 +224,134 @@
         }
 
         .btn-secondary {
-            background: var(--color-warning);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: var(--radius);
-            font-size: 1em;
-            cursor: pointer;
-            transition: background 0.3s;
-            width: 100%;
-            margin-top: 10px;
+            background: var(--color-border);
+            color: var(--color-text);
         }
 
         .btn-secondary:hover {
-            background: #F57C00;
+            background: #d0d0d0;
         }
 
-        .results {
+        .btn-external {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .btn-external:hover {
+            background: #45a049;
+        }
+
+        .flight-option, .hotel-option {
+            background: var(--color-bg);
+            padding: 15px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .flight-option:hover, .hotel-option:hover {
+            border-color: var(--color-primary);
+        }
+
+        .flight-option input, .hotel-option input {
             display: none;
         }
 
-        .results.active {
-            display: block;
-        }
-
-        .result-item {
-            background: var(--color-bg);
-            padding: 15px;
-            border-radius: var(--radius);
-            margin-bottom: 15px;
-            border-left: 4px solid var(--color-primary);
-        }
-
-        .result-item strong {
+        .flight-option input:checked + .flight-details,
+        .hotel-option input:checked + .hotel-details {
             color: var(--color-primary);
-            display: block;
-            margin-bottom: 5px;
+            font-weight: bold;
         }
 
-        .result-total {
+        .flight-option:has(input:checked),
+        .hotel-option:has(input:checked) {
+            border-color: var(--color-primary);
+            background: rgba(33, 150, 243, 0.05);
+        }
+
+        .flight-details, .hotel-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flight-info, .hotel-info {
+            flex: 1;
+        }
+
+        .flight-price, .hotel-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--color-success);
+        }
+
+        .calculation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .calculation-table th,
+        .calculation-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .calculation-table th {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .calculation-table tr:hover {
+            background: var(--color-bg);
+        }
+
+        .calculation-table .amount {
+            font-weight: bold;
+            color: var(--color-primary);
+            font-size: 1.1em;
+        }
+
+        .total-section {
             background: linear-gradient(135deg, var(--color-primary) 0%, #1565C0 100%);
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .total-section h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .total-amount {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .per-person {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .premium-banner {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
             color: white;
             padding: 20px;
             border-radius: var(--radius);
-            margin-bottom: 20px;
             text-align: center;
+            margin-top: 20px;
         }
 
-        .result-total h3 {
-            font-size: 1.3em;
-            margin-bottom: 10px;
-        }
-
-        .result-total .amount {
-            font-size: 2.5em;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .result-total .per-person {
-            font-size: 1.1em;
-            opacity: 0.9;
+        .premium-banner p {
+            margin: 10px 0;
         }
 
         .action-buttons {
@@ -361,94 +402,6 @@
             background: #ee5a52;
         }
 
-        .premium-banner {
-            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
-            color: white;
-            padding: 30px;
-            border-radius: var(--radius);
-            text-align: center;
-            margin-top: 30px;
-            box-shadow: var(--shadow);
-        }
-
-        .premium-banner h3 {
-            font-size: 1.8em;
-            margin-bottom: 15px;
-        }
-
-        .premium-banner p {
-            margin-bottom: 15px;
-            font-size: 1.05em;
-        }
-
-        .premium-features {
-            text-align: left;
-            background: rgba(0,0,0,0.2);
-            padding: 15px;
-            border-radius: var(--radius);
-            margin: 15px 0;
-            display: inline-block;
-        }
-
-        .premium-features ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .premium-features li {
-            padding: 8px 0;
-            padding-left: 25px;
-            position: relative;
-        }
-
-        .premium-features li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #4CAF50;
-            font-weight: bold;
-        }
-
-        .btn-premium {
-            background: white;
-            color: #9C27B0;
-            padding: 15px 40px;
-            font-size: 1.1em;
-            font-weight: bold;
-            border: none;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-block;
-        }
-
-        .btn-premium:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .info-message {
-            background: rgba(33, 150, 243, 0.1);
-            border-left: 4px solid var(--color-primary);
-            padding: 15px;
-            border-radius: var(--radius);
-            margin-bottom: 20px;
-            color: var(--color-text);
-        }
-
-        .error-message {
-            background: rgba(244, 67, 54, 0.1);
-            border-left: 4px solid var(--color-danger);
-            padding: 15px;
-            border-radius: var(--radius);
-            margin-bottom: 20px;
-            color: var(--color-danger);
-        }
-
         footer {
             text-align: center;
             padding: 20px;
@@ -457,56 +410,70 @@
             border-top: 1px solid var(--color-border);
         }
 
-        .feature-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .feature-card {
-            background: var(--color-surface);
-            padding: 20px;
+        .distance-display {
+            background: var(--color-bg);
+            padding: 15px;
             border-radius: var(--radius);
-            border: 1px solid var(--color-border);
-            text-align: center;
+            margin: 15px 0;
+            border-left: 4px solid var(--color-warning);
         }
 
-        .feature-card h4 {
-            margin-top: 10px;
-            color: var(--color-primary);
+        .distance-display strong {
+            color: var(--color-warning);
         }
 
-        .emoji {
-            font-size: 2em;
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hotel-details {
             display: block;
-            margin-bottom: 10px;
+        }
+
+        .hotel-rating {
+            color: var(--color-warning);
+            font-size: 0.9em;
+        }
+
+        .hotel-location {
+            color: var(--color-text-light);
+            font-size: 0.9em;
+            margin-top: 5px;
         }
     </style>
 </head>
 <body>
     <header>
         <h1>✈️ VOYAGO</h1>
-        <p>Izračunaj troškove putovanja po Evropi</p>
+        <p>Planiranje troškova putovanja</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
     </header>
 
     <div class="container">
-        <div class="main-content">
-            <!-- Input Form -->
+        <!-- PAGE 1: TRANSPORT SELECTION -->
+        <div id="page1" class="page active">
             <div class="card">
-                <h2>📋 Osnovni Podaci</h2>
+                <h2>📍 Gdje putujete?</h2>
                 
                 <div class="form-group">
-                    <label for="startCity">📍 Gdje počinjete?</label>
+                    <label for="startCity">Početna lokacija</label>
                     <select id="startCity">
                         <option value="Beograd">Beograd, Srbija</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="endCity">📍 Gdje idete?</label>
+                    <label for="endCity">Destinacija</label>
                     <select id="endCity">
-                        <option value="">-- Odaberite destinaciju --</option>
+                        <option value="">-- Odaberite grad --</option>
                         <option value="Rim">Rim, Italija</option>
                         <option value="Barcelona">Barcelona, Španija</option>
                         <option value="Prag">Prag, Češka</option>
@@ -522,7 +489,6 @@
                         <option value="Atena">Atena, Grčka</option>
                         <option value="Lisabon">Lisabon, Portugalija</option>
                         <option value="Madrid">Madrid, Španija</option>
-                        <option value="Barcelona">Barcelona, Španija</option>
                         <option value="Valencia">Valencia, Španija</option>
                         <option value="Bilbao">Bilbao, Španija</option>
                         <option value="Brisel">Brisel, Belgija</option>
@@ -543,7 +509,6 @@
                         <option value="Oslo">Oslo, Norveška</option>
                         <option value="Kopenhagen">Kopenhagen, Danska</option>
                         <option value="Dublin">Dublin, Irska</option>
-                        <option value="Barcelona">Barcelona, Španija</option>
                         <option value="Ibiza">Ibiza, Španija</option>
                         <option value="Malaga">Malaga, Španija</option>
                         <option value="Santorini">Santorini, Grčka</option>
@@ -554,404 +519,407 @@
                         <option value="Ljubljana">Ljubljana, Slovenija</option>
                         <option value="Bukurešt">Bukurešt, Rumunija</option>
                         <option value="Sofija">Sofija, Bugarska</option>
-                        <option value="Atina">Atina, Grčka</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="days">📅 Koliko dana putovanja?</label>
-                    <div class="input-group">
-                        <button type="button" class="btn-counter" onclick="changeDays(-1)">−</button>
-                        <input type="number" id="days" value="5" min="1" max="30">
-                        <button type="button" class="btn-counter" onclick="changeDays(1)">+</button>
-                    </div>
-                </div>
-
-                <div class="form-group">
                     <label for="travelers">👥 Koliko putnika?</label>
-                    <div class="input-group">
-                        <button type="button" class="btn-counter" onclick="changeTravelers(-1)">−</button>
-                        <input type="number" id="travelers" value="3" min="1" max="20">
-                        <button type="button" class="btn-counter" onclick="changeTravelers(1)">+</button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>🚗 Transport?</label>
-                    <div class="checkbox-group">
-                        <label>
-                            <input type="radio" name="transport" value="auto" checked>
-                            Auto
-                        </label>
-                        <label>
-                            <input type="radio" name="transport" value="avion">
-                            Avion
-                        </label>
-                        <label>
-                            <input type="radio" name="transport" value="autobus">
-                            Autobus
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>
-                        <input type="checkbox" id="multiCity" onchange="toggleMultiCity()">
-                        ✨ Multi-city putovanja (više gradova)?
-                    </label>
-                </div>
-
-                <div id="multiCitySection" class="multi-city-section hidden">
-                    <label>Gradovi:</label>
-                    <div id="citiesContainer"></div>
-                    <button type="button" class="btn-add-city" onclick="addCity()">+ Dodaj Grad</button>
-                </div>
-
-                <button type="button" class="btn-primary" onclick="calculateCosts()">🔍 IZRAČUNAJ TROŠKOVE</button>
-
-                <div class="premium-banner">
-                    <h3>👑 VOYAGO PRO</h3>
-                    <p>Trebate detaljne itinerare, AI preporuke i offline pristup?</p>
-                    <div class="premium-features">
-                        <ul>
-                            <li>Unlimited multi-city putovanja</li>
-                            <li>Detaljni itinerar (dan-dan)</li>
-                            <li>AI preporuke za hotele i restorane</li>
-                            <li>Offline mod (bez interneta)</li>
-                            <li>Spremi putovanja (history)</li>
-                            <li>Bez oglasa</li>
-                        </ul>
-                    </div>
-                    <p style="font-weight: bold; margin: 15px 0;">Samo 399 RSD/mjesec</p>
-                    <button class="btn-premium" onclick="showPremium()">Prebacite se na PRO</button>
+                    <input type="number" id="travelers" value="1" min="1" max="10">
                 </div>
             </div>
 
-            <!-- Results -->
             <div class="card">
-                <h2>💰 Rezultati</h2>
+                <h2>🚗 Kako putujete?</h2>
                 
-                <div id="resultsPlaceholder" style="text-align: center; padding: 40px 0; color: var(--color-text-light);">
-                    <p style="font-size: 3em; margin-bottom: 10px;">📝</p>
-                    <p>Popunite podatke i kliknite "Izračunaj troškove"</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="transport" value="auto">
+                        <label style="cursor: pointer;">🚗 AUTO</label>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="transport" value="avion">
+                        <label style="cursor: pointer;">✈️ AVION</label>
+                    </label>
                 </div>
 
-                <div id="results" class="results">
-                    <div class="result-total">
-                        <h3>Ukupni Troškovi Putovanja</h3>
-                        <div class="amount" id="totalAmount">0 RSD</div>
-                        <div class="per-person" id="perPerson">Po osobi: 0 RSD</div>
+                <div id="autoSection" style="display: none;">
+                    <div class="distance-display">
+                        <strong>Udaljenost:</strong> <span id="distanceKm">0</span> km
+                        <br><strong>Gorivo (~7L/100km):</strong> <span id="fuelLiters">0</span> L
+                        <br><strong>Cijena goriva (120 RSD/L):</strong> <span id="fuelCost">0</span> RSD
                     </div>
+                </div>
 
-                    <h4 style="margin-top: 20px; margin-bottom: 15px;">📊 Detaljan Pregled:</h4>
-
-                    <div id="resultsContainer"></div>
-
-                    <div class="action-buttons">
-                        <button class="btn-action btn-pdf" onclick="downloadPDF()">📥 Preuzmi PDF</button>
-                        <a href="https://www.booking.com" target="_blank" class="btn-action btn-hotel">🏨 Hoteli</a>
-                        <a href="https://www.skyscanner.com" target="_blank" class="btn-action btn-flight">✈️ Letovi</a>
+                <div id="aviationSection" style="display: none;">
+                    <label style="margin-top: 20px;">Pretraži letove na Skyscanner-u:</label>
+                    <button type="button" class="btn btn-external" onclick="searchFlights()">
+                        ✈️ Pretraži letove na Skyscanner
+                    </button>
+                    <div class="selected-info" id="flightSelected" style="display: none;">
+                        <strong>Odabrani let:</strong> <span id="selectedFlightPrice">0</span> RSD
                     </div>
+                </div>
 
-                    <button type="button" class="btn-primary" onclick="reset()" style="margin-top: 20px; background: var(--color-text-light);">🔄 Novo Putovanje</button>
+                <div class="btn-group" style="margin-top: 30px;">
+                    <button type="button" class="btn btn-primary" onclick="goToPage2()">Dalje → Hoteli</button>
                 </div>
             </div>
         </div>
 
-        <div class="feature-list">
-            <div class="feature-card">
-                <span class="emoji">🌍</span>
-                <h4>50+ Gradova</h4>
-                <p>Svi europski gradovi sa aerodromima</p>
+        <!-- PAGE 2: HOTEL & FINAL CALCULATION -->
+        <div id="page2" class="page">
+            <div class="card">
+                <h2>🏨 Hoteli</h2>
+                
+                <div class="form-group">
+                    <label for="days">📅 Koliko noći?</label>
+                    <input type="number" id="days" value="1" min="1" max="30">
+                </div>
+
+                <button type="button" class="btn btn-external" onclick="searchHotels()">
+                    🏨 Pretraži hotele na Booking.com
+                </button>
+
+                <div id="hotelSelection" style="display: none; margin-top: 20px;">
+                    <label style="margin-bottom: 15px; display: block;"><strong>Ili odaberite preporučeni hotel:</strong></label>
+                    <div id="hotelOptions"></div>
+                </div>
+
+                <div class="selected-info" id="hotelSelected" style="display: none; margin-top: 20px;">
+                    <strong>Odabrani hotel:</strong> <span id="selectedHotelName">-</span><br>
+                    <strong>Cijena:</strong> <span id="selectedHotelPrice">0</span> RSD
+                </div>
             </div>
-            <div class="feature-card">
-                <span class="emoji">💰</span>
-                <h4>Realtime Cijene</h4>
-                <p>Aktualne cijene goriva, hotela i hrane</p>
-            </div>
-            <div class="feature-card">
-                <span class="emoji">📊</span>
-                <h4>Detaljan Pregled</h4>
-                <p>Sve troškove na jednom mjestu</p>
-            </div>
-            <div class="feature-card">
-                <span class="emoji">🚗</span>
-                <h4>Multi-City</h4>
-                <p>Planiranje putovanja kroz nekoliko gradova</p>
+
+            <div class="card">
+                <h2>💰 Pregled Troškova</h2>
+                
+                <table class="calculation-table">
+                    <thead>
+                        <tr>
+                            <th>Stavka</th>
+                            <th style="text-align: right;">Cijena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🚗 Transport</td>
+                            <td style="text-align: right;" class="amount" id="transportCostDisplay">0 RSD</td>
+                        </tr>
+                        <tr>
+                            <td>🏨 Smještaj</td>
+                            <td style="text-align: right;" class="amount" id="hotelCostDisplay">0 RSD</td>
+                        </tr>
+                        <tr>
+                            <td>🍽️ Hrana (~30 EUR/dan)</td>
+                            <td style="text-align: right;" class="amount" id="mealsCostDisplay">0 RSD</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="total-section">
+                    <h3>Ukupni Troškovi</h3>
+                    <div class="total-amount" id="totalAmount">0 RSD</div>
+                    <div class="per-person" id="perPerson">Po putнiku: 0 RSD</div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="https://www.booking.com" target="_blank" class="btn-action btn-hotel">🏨 Booking.com</a>
+                    <a href="https://www.skyscanner.com" target="_blank" class="btn-action btn-flight">✈️ Skyscanner</a>
+                    <button type="button" class="btn-action btn-pdf" onclick="downloadPDF()">📥 PDF</button>
+                </div>
+
+                <div class="premium-banner">
+                    <h3>👑 VOYAGO PRO</h3>
+                    <p>Detaljni itinerari • AI preporuke • Offline mod</p>
+                    <p style="font-weight: bold;">399 RSD/mjesec</p>
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="goToPage1()">← Nazad</button>
+                    <button type="button" class="btn btn-primary" onclick="reset()">🔄 Novo Putovanje</button>
+                </div>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Voyago. Sva prava zadržana. | Trebate PRO verziju? <a href="#" onclick="showPremium()" style="color: var(--color-primary);">Kliknite ovdje</a></p>
+        <p>&copy; 2026 Voyago. Putovanje sa pametnim budžetom.</p>
     </footer>
 
     <script>
-        // City distances and data
         const cities = {
-            'Beograd': { km: 0, hotel: 4000, meals: 3000, attractions: 2000 },
-            'Rim': { km: 1100, hotel: 6000, meals: 5000, attractions: 8000 },
-            'Barcelona': { km: 2100, hotel: 7000, meals: 6000, attractions: 9000 },
-            'Prag': { km: 800, hotel: 5000, meals: 4000, attractions: 7000 },
-            'Beč': { km: 650, hotel: 6500, meals: 5000, attractions: 7000 },
-            'Budimpešta': { km: 350, hotel: 5500, meals: 4000, attractions: 6000 },
-            'Berlin': { km: 1200, hotel: 6000, meals: 4500, attractions: 8000 },
-            'Pariz': { km: 1700, hotel: 8000, meals: 6500, attractions: 10000 },
-            'London': { km: 2100, hotel: 7000, meals: 6000, attractions: 9000 },
-            'Amsterdam': { km: 1500, hotel: 6500, meals: 5500, attractions: 8000 },
-            'Venecija': { km: 1000, hotel: 7500, meals: 5500, attractions: 8500 },
-            'Firence': { km: 1050, hotel: 6500, meals: 5000, attractions: 8000 },
-            'Milano': { km: 950, hotel: 6000, meals: 5500, attractions: 7500 },
-            'Atena': { km: 1400, hotel: 5500, meals: 4500, attractions: 7000 },
-            'Lisabon': { km: 2800, hotel: 5500, meals: 4000, attractions: 6500 },
-            'Madrid': { km: 2000, hotel: 5500, meals: 4500, attractions: 7000 },
-            'Valencia': { km: 2100, hotel: 5000, meals: 4000, attractions: 6000 },
-            'Bilbao': { km: 2200, hotel: 5500, meals: 4500, attractions: 6500 },
-            'Brisel': { km: 1400, hotel: 6000, meals: 5000, attractions: 7000 },
-            'Köln': { km: 1350, hotel: 5500, meals: 4500, attractions: 6500 },
-            'Frankfurt': { km: 1250, hotel: 5500, meals: 4500, attractions: 6500 },
-            'Minhen': { km: 750, hotel: 6000, meals: 5000, attractions: 7500 },
-            'Hamburg': { km: 1400, hotel: 5500, meals: 4500, attractions: 6500 },
-            'Ženeva': { km: 1150, hotel: 7000, meals: 6000, attractions: 8000 },
-            'Zurich': { km: 1100, hotel: 7500, meals: 6500, attractions: 8500 },
-            'Bern': { km: 1150, hotel: 6500, meals: 5500, attractions: 7500 },
-            'Warszawa': { km: 1200, hotel: 4500, meals: 3500, attractions: 6000 },
-            'Krakov': { km: 1100, hotel: 4500, meals: 3500, attractions: 6000 },
-            'Tallin': { km: 1900, hotel: 5000, meals: 4000, attractions: 6500 },
-            'Riga': { km: 1700, hotel: 4500, meals: 3500, attractions: 6000 },
-            'Vilnius': { km: 1500, hotel: 4500, meals: 3500, attractions: 6000 },
-            'Helsinki': { km: 2300, hotel: 6500, meals: 5500, attractions: 8000 },
-            'Stockholm': { km: 2000, hotel: 7000, meals: 6000, attractions: 8500 },
-            'Oslo': { km: 2100, hotel: 7500, meals: 6500, attractions: 9000 },
-            'Kopenhagen': { km: 1650, hotel: 6500, meals: 5500, attractions: 8000 },
-            'Dublin': { km: 2500, hotel: 6000, meals: 5000, attractions: 8000 },
-            'Ibiza': { km: 2150, hotel: 8000, meals: 6000, attractions: 7000 },
-            'Malaga': { km: 2000, hotel: 5500, meals: 4500, attractions: 6500 },
-            'Santorini': { km: 1600, hotel: 8000, meals: 6000, attractions: 7000 },
-            'Kreta': { km: 1500, hotel: 6500, meals: 5000, attractions: 6500 },
-            'Split': { km: 600, hotel: 5500, meals: 4000, attractions: 6000 },
-            'Dubrovnik': { km: 750, hotel: 6000, meals: 4500, attractions: 7000 },
-            'Zagreb': { km: 380, hotel: 5000, meals: 3500, attractions: 5500 },
-            'Ljubljana': { km: 500, hotel: 5500, meals: 4000, attractions: 6000 },
-            'Bukurešt': { km: 550, hotel: 4000, meals: 3000, attractions: 5000 },
-            'Sofija': { km: 800, hotel: 4000, meals: 3000, attractions: 5000 }
+            'Beograd': { km: 0, hotel: 60, meals: 30 },
+            'Rim': { km: 1100, hotel: 80, meals: 40 },
+            'Barcelona': { km: 2100, hotel: 90, meals: 45 },
+            'Prag': { km: 800, hotel: 70, meals: 35 },
+            'Beč': { km: 650, hotel: 80, meals: 38 },
+            'Budimpešta': { km: 350, hotel: 65, meals: 30 },
+            'Berlin': { km: 1200, hotel: 75, meals: 35 },
+            'Pariz': { km: 1700, hotel: 100, meals: 50 },
+            'London': { km: 2100, hotel: 90, meals: 45 },
+            'Amsterdam': { km: 1500, hotel: 85, meals: 40 },
+            'Venecija': { km: 1000, hotel: 100, meals: 45 },
+            'Firence': { km: 1050, hotel: 85, meals: 40 },
+            'Milano': { km: 950, hotel: 80, meals: 42 },
+            'Atena': { km: 1400, hotel: 65, meals: 32 },
+            'Lisabon': { km: 2800, hotel: 60, meals: 30 },
+            'Madrid': { km: 2000, hotel: 70, meals: 35 },
+            'Valencia': { km: 2100, hotel: 60, meals: 32 },
+            'Bilbao': { km: 2200, hotel: 65, meals: 33 },
+            'Brisel': { km: 1400, hotel: 75, meals: 38 },
+            'Köln': { km: 1350, hotel: 70, meals: 35 },
+            'Frankfurt': { km: 1250, hotel: 70, meals: 35 },
+            'Minhen': { km: 750, hotel: 80, meals: 40 },
+            'Hamburg': { km: 1400, hotel: 70, meals: 35 },
+            'Ženeva': { km: 1150, hotel: 95, meals: 45 },
+            'Zurich': { km: 1100, hotel: 100, meals: 48 },
+            'Bern': { km: 1150, hotel: 90, meals: 42 },
+            'Warszawa': { km: 1200, hotel: 55, meals: 28 },
+            'Krakov': { km: 1100, hotel: 55, meals: 28 },
+            'Tallin': { km: 1900, hotel: 60, meals: 30 },
+            'Riga': { km: 1700, hotel: 55, meals: 27 },
+            'Vilnius': { km: 1500, hotel: 55, meals: 27 },
+            'Helsinki': { km: 2300, hotel: 80, meals: 40 },
+            'Stockholm': { km: 2000, hotel: 85, meals: 42 },
+            'Oslo': { km: 2100, hotel: 95, meals: 48 },
+            'Kopenhagen': { km: 1650, hotel: 80, meals: 40 },
+            'Dublin': { km: 2500, hotel: 80, meals: 42 },
+            'Ibiza': { km: 2150, hotel: 100, meals: 50 },
+            'Malaga': { km: 2000, hotel: 70, meals: 35 },
+            'Santorini': { km: 1600, hotel: 110, meals: 50 },
+            'Kreta': { km: 1500, hotel: 85, meals: 40 },
+            'Split': { km: 600, hotel: 70, meals: 32 },
+            'Dubrovnik': { km: 750, hotel: 90, meals: 38 },
+            'Zagreb': { km: 380, hotel: 65, meals: 30 },
+            'Ljubljana': { km: 500, hotel: 70, meals: 32 },
+            'Bukurešt': { km: 550, hotel: 50, meals: 25 },
+            'Sofija': { km: 800, hotel: 55, meals: 27 }
         };
 
-        const fuelPricePerLiter = 120; // RSD
-        const fuelConsumption = 7; // Liters per 100km
+        let tripData = {
+            startCity: 'Beograd',
+            endCity: '',
+            transport: '',
+            transportCost: 0,
+            hotelCost: 0,
+            mealsCost: 0,
+            days: 1,
+            travelers: 1,
+            flightPrice: 0,
+            hotelPrice: 0,
+            hotelName: ''
+        };
 
-        function changeDays(change) {
-            const input = document.getElementById('days');
-            input.value = Math.max(1, Math.min(30, parseInt(input.value) + change));
-        }
+        // Event listeners
+        document.getElementById('endCity').addEventListener('change', updateTransportDisplay);
+        document.getElementById('travelers').addEventListener('change', calculateCosts);
+        document.getElementById('days').addEventListener('change', calculateCosts);
+        
+        document.querySelectorAll('input[name="transport"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                tripData.transport = this.value;
+                document.getElementById('autoSection').style.display = this.value === 'auto' ? 'block' : 'none';
+                document.getElementById('aviationSection').style.display = this.value === 'avion' ? 'block' : 'none';
+                updateTransportDisplay();
+            });
+        });
 
-        function changeTravelers(change) {
-            const input = document.getElementById('travelers');
-            input.value = Math.max(1, Math.min(20, parseInt(input.value) + change));
-        }
-
-        function toggleMultiCity() {
-            const checkbox = document.getElementById('multiCity');
-            const section = document.getElementById('multiCitySection');
-            if (checkbox.checked) {
-                section.classList.remove('hidden');
-                if (document.getElementById('citiesContainer').innerHTML === '') {
-                    addCity();
-                }
-            } else {
-                section.classList.add('hidden');
-            }
-        }
-
-        function addCity() {
-            const container = document.getElementById('citiesContainer');
-            const index = container.children.length;
-            const cityDiv = document.createElement('div');
-            cityDiv.className = 'city-input';
-            cityDiv.innerHTML = `
-                <select onchange="updateCityData(${index})">
-                    <option value="">-- Odaberite grad --</option>
-                    ${Object.keys(cities).map(city => `<option value="${city}">${city}</option>`).join('')}
-                </select>
-                <button type="button" class="btn-remove" onclick="removeCity(${index})">Ukloni</button>
-            `;
-            container.appendChild(cityDiv);
-        }
-
-        function removeCity(index) {
-            const container = document.getElementById('citiesContainer');
-            container.children[index].remove();
-        }
-
-        function updateCityData(index) {
-            // Data gets updated on calculation
-        }
-
-        function calculateCosts() {
-            const startCity = document.getElementById('startCity').value;
+        function updateTransportDisplay() {
             const endCity = document.getElementById('endCity').value;
-            const days = parseInt(document.getElementById('days').value);
-            const travelers = parseInt(document.getElementById('travelers').value);
-            const transport = document.querySelector('input[name="transport"]:checked').value;
+            const transport = document.querySelector('input[name="transport"]:checked')?.value;
 
+            if (!endCity) {
+                document.getElementById('autoSection').style.display = 'none';
+                document.getElementById('aviationSection').style.display = 'none';
+                return;
+            }
+
+            tripData.endCity = endCity;
+
+            if (transport === 'auto') {
+                const km = cities[endCity].km;
+                const liters = (km / 100) * 7;
+                const cost = liters * 120;
+
+                document.getElementById('distanceKm').textContent = km;
+                document.getElementById('fuelLiters').textContent = liters.toFixed(1);
+                document.getElementById('fuelCost').textContent = cost.toLocaleString('sr-RS');
+
+                tripData.transportCost = cost + 500; // +500 za putarine
+            }
+
+            calculateCosts();
+        }
+
+        function searchFlights() {
+            const endCity = document.getElementById('endCity').value;
             if (!endCity) {
                 alert('Molimo odaberite destinaciju!');
                 return;
             }
 
-            let totalCost = 0;
-            let breakdown = {};
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const returnDate = new Date(tomorrow);
+            returnDate.setDate(returnDate.getDate() + 7);
 
-            // Main destination calculation
-            const endData = cities[endCity];
-            
-            // Transport cost
-            let transportCost = 0;
-            if (transport === 'auto') {
-                const km = endData.km;
-                transportCost = (km / 100) * fuelConsumption * fuelPricePerLiter;
-                transportCost += 500; // Putarine (approx)
-            } else if (transport === 'avion') {
-                transportCost = 15000; // Average flight Beograd to Europe
-            } else if (transport === 'autobus') {
-                transportCost = 5000; // Average bus
+            const skyscannerUrl = `https://www.skyscanner.com/transport/flights/beg/${endCity.substring(0, 3).toLowerCase()}/${today.toISOString().split('T')[0]}/${returnDate.toISOString().split('T')[0]}/?adults=1`;
+            window.open(skyscannerUrl, '_blank');
+
+            const priceInput = prompt('Kolika je cijena leta (RSD)? Primjer: 25000');
+            if (priceInput) {
+                tripData.flightPrice = parseInt(priceInput);
+                tripData.transportCost = parseInt(priceInput);
+                document.getElementById('selectedFlightPrice').textContent = parseInt(priceInput).toLocaleString('sr-RS');
+                document.getElementById('flightSelected').style.display = 'block';
+                calculateCosts();
+            }
+        }
+
+        function searchHotels() {
+            const endCity = document.getElementById('endCity').value;
+            if (!endCity) {
+                alert('Molimo odaberite destinaciju!');
+                return;
             }
 
-            breakdown['🚗 Transport'] = transportCost;
+            const checkin = new Date();
+            const checkout = new Date(checkin);
+            checkout.setDate(checkout.getDate() + parseInt(document.getElementById('days').value));
 
-            // Hotel costs (days - 1 because first day is travel)
-            const hotelCost = endData.hotel * (days - 1);
-            breakdown['🏨 Smještaj'] = hotelCost;
+            const bookingUrl = `https://www.booking.com/searchresults.html?ss=${endCity}&checkin_month=${checkin.getMonth() + 1}&checkin_monthday=${checkin.getDate()}&checkin_year=${checkin.getFullYear()}&checkout_month=${checkout.getMonth() + 1}&checkout_monthday=${checkout.getDate()}&checkout_year=${checkout.getFullYear()}`;
+            window.open(bookingUrl, '_blank');
 
-            // Meals
-            const mealsCost = endData.meals * days;
-            breakdown['🍽️ Hrana'] = mealsCost;
+            showHotelSelection(endCity);
+        }
 
-            // Attractions
-            const attractionsCost = endData.attractions * 0.5; // Approximate
-            breakdown['🎟️ Ulaznice'] = attractionsCost;
-
-            totalCost = transportCost + hotelCost + mealsCost + attractionsCost;
-
-            // Multi-city
-            let multiCityBreakdown = {};
-            if (document.getElementById('multiCity').checked) {
-                const citiesSelects = document.querySelectorAll('#citiesContainer select');
-                citiesSelects.forEach((select, index) => {
-                    const city = select.value;
-                    if (city) {
-                        const cityData = cities[city];
-                        const cityDays = Math.ceil(days / citiesSelects.length);
-                        const cityHotel = cityData.hotel * (cityDays - 1);
-                        const cityMeals = cityData.meals * cityDays;
-                        const cityAttract = cityData.attractions * 0.3;
-                        const cityCost = cityHotel + cityMeals + cityAttract;
-                        multiCityBreakdown[city] = cityCost;
-                        totalCost += cityCost;
-                    }
-                });
-            }
-
-            const costPerPerson = totalCost / travelers;
-
-            // Display results
-            document.getElementById('resultsPlaceholder').style.display = 'none';
-            const resultsDiv = document.getElementById('results');
-            resultsDiv.classList.add('active');
-
-            document.getElementById('totalAmount').textContent = totalCost.toLocaleString('sr-RS') + ' RSD';
-            document.getElementById('perPerson').textContent = 'Po osobi: ' + costPerPerson.toLocaleString('sr-RS', { maximumFractionDigits: 0 }) + ' RSD';
+        function showHotelSelection(city) {
+            const hotels = [
+                { name: '⭐⭐⭐⭐ Luxury ' + city, price: cities[city].hotel * 1.5 },
+                { name: '⭐⭐⭐ Standard ' + city, price: cities[city].hotel },
+                { name: '⭐⭐ Budget ' + city, price: cities[city].hotel * 0.6 }
+            ];
 
             let html = '';
-            for (const [key, value] of Object.entries(breakdown)) {
-                html += `<div class="result-item"><strong>${key}</strong>${value.toLocaleString('sr-RS', { maximumFractionDigits: 0 })} RSD</div>`;
+            hotels.forEach((hotel, index) => {
+                html += `
+                    <label class="hotel-option">
+                        <input type="radio" name="hotel" value="${hotel.price}" onchange="selectHotel('${hotel.name}', ${hotel.price})">
+                        <div class="hotel-details">
+                            <div class="hotel-info">
+                                ${hotel.name}
+                            </div>
+                            <div class="hotel-price">${hotel.price.toFixed(0)} EUR/noć</div>
+                        </div>
+                    </label>
+                `;
+            });
+
+            document.getElementById('hotelOptions').innerHTML = html;
+            document.getElementById('hotelSelection').style.display = 'block';
+        }
+
+        function selectHotel(name, priceEUR) {
+            const nights = parseInt(document.getElementById('days').value);
+            const priceRSD = priceEUR * 120; // Konverzija EUR na RSD
+            tripData.hotelPrice = priceRSD * nights;
+            tripData.hotelName = name;
+
+            document.getElementById('selectedHotelName').textContent = name;
+            document.getElementById('selectedHotelPrice').textContent = (priceRSD * nights).toLocaleString('sr-RS');
+            document.getElementById('hotelSelected').style.display = 'block';
+
+            calculateCosts();
+        }
+
+        function calculateCosts() {
+            const days = parseInt(document.getElementById('days').value);
+            const travelers = parseInt(document.getElementById('travelers').value);
+
+            tripData.days = days;
+            tripData.travelers = travelers;
+
+            // Hotel cost
+            tripData.hotelCost = tripData.hotelPrice;
+
+            // Meals cost (~30 EUR per day, ~120 RSD exchange)
+            tripData.mealsCost = 30 * 120 * days;
+
+            // Total
+            const total = tripData.transportCost + tripData.hotelCost + tripData.mealsCost;
+            const perPerson = total / travelers;
+
+            document.getElementById('transportCostDisplay').textContent = Math.round(tripData.transportCost).toLocaleString('sr-RS') + ' RSD';
+            document.getElementById('hotelCostDisplay').textContent = Math.round(tripData.hotelCost).toLocaleString('sr-RS') + ' RSD';
+            document.getElementById('mealsCostDisplay').textContent = Math.round(tripData.mealsCost).toLocaleString('sr-RS') + ' RSD';
+            document.getElementById('totalAmount').textContent = Math.round(total).toLocaleString('sr-RS') + ' RSD';
+            document.getElementById('perPerson').textContent = 'Po putniku: ' + Math.round(perPerson).toLocaleString('sr-RS') + ' RSD';
+        }
+
+        function goToPage2() {
+            if (!document.getElementById('endCity').value) {
+                alert('Molimo odaberite destinaciju!');
+                return;
             }
 
-            if (Object.keys(multiCityBreakdown).length > 0) {
-                html += '<h4 style="margin-top: 20px;">🌍 Dodatni Gradovi:</h4>';
-                for (const [city, cost] of Object.entries(multiCityBreakdown)) {
-                    html += `<div class="result-item"><strong>${city}</strong>${cost.toLocaleString('sr-RS', { maximumFractionDigits: 0 })} RSD</div>`;
-                }
+            if (!document.querySelector('input[name="transport"]:checked')) {
+                alert('Molimo odaberite tip transporta!');
+                return;
             }
 
-            document.getElementById('resultsContainer').innerHTML = html;
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+            document.getElementById('progressFill').style.width = '100%';
 
-            // Save to localStorage
-            localStorage.setItem('lastTrip', JSON.stringify({
-                startCity,
-                endCity,
-                days,
-                travelers,
-                transport,
-                totalCost,
-                multiCities: Array.from(document.querySelectorAll('#citiesContainer select')).map(s => s.value).filter(v => v)
-            }));
+            calculateCosts();
+        }
+
+        function goToPage1() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page1').classList.add('active');
+            document.getElementById('progressFill').style.width = '50%';
         }
 
         function downloadPDF() {
-            const startCity = document.getElementById('startCity').value;
-            const endCity = document.getElementById('endCity').value;
-            const days = document.getElementById('days').value;
-            const travelers = document.getElementById('travelers').value;
-            const total = document.getElementById('totalAmount').textContent;
-            const perPerson = document.getElementById('perPerson').textContent;
-
             const content = `
 VOYAGO TRAVEL - PLAN PUTOVANJA
 
-Početak: ${startCity}
-Destinacija: ${endCity}
-Dana: ${days}
-Putnika: ${travelers}
+Početak: ${tripData.startCity}
+Destinacija: ${tripData.endCity}
+Noći: ${tripData.days}
+Putnika: ${tripData.travelers}
 
-UKUPNI TROŠKOVI: ${total}
-${perPerson}
+─────────────────────────────────
 
-═══════════════════════════════════
+TROŠKOVI:
+🚗 Transport: ${Math.round(tripData.transportCost).toLocaleString('sr-RS')} RSD
+🏨 Smještaj: ${Math.round(tripData.hotelCost).toLocaleString('sr-RS')} RSD
+🍽️  Hrana: ${Math.round(tripData.mealsCost).toLocaleString('sr-RS')} RSD
 
-Za više informacija i rezervacije:
-🏨 Booking.com
-✈️ Skyscanner.com
-🚗 Rentalcars.com
+UKUPNO: ${Math.round(tripData.transportCost + tripData.hotelCost + tripData.mealsCost).toLocaleString('sr-RS')} RSD
+Po putniku: ${Math.round((tripData.transportCost + tripData.hotelCost + tripData.mealsCost) / tripData.travelers).toLocaleString('sr-RS')} RSD
 
-═══════════════════════════════════
+─────────────────────────────────
 Generirano sa Voyago Travel Planner
-            `.trim();
+            `;
 
             const element = document.createElement('a');
             element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
-            element.setAttribute('download', `Voyago-${endCity}-${days}dana.txt`);
+            element.setAttribute('download', `Voyago-${tripData.endCity}-${tripData.days}noci.txt`);
             element.style.display = 'none';
             document.body.appendChild(element);
             element.click();
             document.body.removeChild(element);
         }
 
-        function showPremium() {
-            alert('👑 VOYAGO PRO - 399 RSD/MJESEC\n\n✨ Karakteristike:\n✓ Unlimited multi-city putovanja\n✓ Detaljni itinerar (dan-dan)\n✓ AI preporuke\n✓ Offline mod\n✓ Spremi putovanja\n✓ Bez oglasa\n\n(Plaćanje će biti dostupno u sljedećoj verziji)');
-        }
-
         function reset() {
-            document.getElementById('resultsPlaceholder').style.display = 'block';
-            document.getElementById('results').classList.remove('active');
-            document.getElementById('days').value = 5;
-            document.getElementById('travelers').value = 3;
-            document.getElementById('endCity').value = '';
-            document.getElementById('multiCity').checked = false;
-            document.getElementById('multiCitySection').classList.add('hidden');
-            document.getElementById('citiesContainer').innerHTML = '';
+            location.reload();
         }
 
-        // Load saved trip on page load
-        window.addEventListener('load', () => {
-            const saved = localStorage.getItem('lastTrip');
-            if (saved) {
-                const trip = JSON.parse(saved);
-                document.getElementById('days').value = trip.days;
-                document.getElementById('travelers').value = trip.travelers;
-                document.getElementById('endCity').value = trip.endCity;
-            }
-        });
+        // Initialize
+        updateTransportDisplay();
     </script>
 </body>
 </html>
